@@ -50,3 +50,10 @@ kept.  If you want the stdlib default, pass `keep_blank_values=False`.
 Also note that `build_query` rejects a bare string element like `"ab"`
 rather than treating it as the pair `("a", "b")`; that silent split is a
 common source of confusion.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
